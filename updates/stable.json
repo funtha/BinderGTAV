@@ -1,27 +1,30 @@
 {
-  "schemaVersion": 1,
-  "channel": "stable",
-  "tag": "v1.2.1",
-  "version": "1.2.1",
-  "releaseUrl": "https://github.com/funtha/BinderGTAV/releases/tag/v1.2.1",
-  "assets": {
-    "setup": {
-      "file": "Binder-Windows-x64-Setup.exe",
-      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.1/Binder-Windows-x64-Setup.exe",
-      "size": 3517547,
-      "sha256": "2721d61c69ec5ba8e70381e5acc5f52e4ff420f60e0767a3e104afe3218fd888"
-    },
-    "inAppUpdate": {
-      "file": "Binder-Windows-x64-Update.exe",
-      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.1/Binder-Windows-x64-Update.exe",
-      "size": 13431296,
-      "sha256": "d73a8a7f824e6a438f681fd869294f43105f22da071bd8930103304840842497"
-    },
-    "releaseManifest": {
-      "file": "RELEASE-MANIFEST.json",
-      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.1/RELEASE-MANIFEST.json",
-      "size": 361,
-      "sha256": "39a4a894935fc38b6adb807eed651790550d16bdbb6073fce2b8212a2890c9d8"
-    }
-  }
+    "schemaVersion":  1,
+    "channel":  "stable",
+    "tag":  "v1.2.3",
+    "version":  "1.2.3",
+    "releaseUrl":  "https://github.com/funtha/BinderGTAV/releases/tag/v1.2.3",
+    "publishedAt":  "2026-12-10T21:59:38Z",
+    "name":  "Binder 1.2.3",
+    "body":  "Test version",
+    "assets":  {
+                   "setup":  {
+                                 "file":  "Binder-Windows-x64-Setup.exe",
+                                 "url":  "https://github.com/funtha/BinderGTAV/releases/download/v1.2.3/Binder-Windows-x64-Setup.exe",
+                                 "size":  3528013,
+                                 "sha256":  "063aa6e331f0b3e2cf225379bcbb572c40c6fe394e8fbb14ebfcdd99a670949c"
+                             },
+                   "inAppUpdate":  {
+                                       "file":  "Binder-Windows-x64-Update.exe",
+                                       "url":  "https://github.com/funtha/BinderGTAV/releases/download/v1.2.3/Binder-Windows-x64-Update.exe",
+                                       "size":  13486080,
+                                       "sha256":  "3ae5e3a17b69cd5e3a4423696d427a3baa4e1e93a1ff0d1108522740bcc8010b"
+                                   },
+                   "releaseManifest":  {
+                                           "file":  "RELEASE-MANIFEST.json",
+                                           "url":  "https://github.com/funtha/BinderGTAV/releases/download/v1.2.3/RELEASE-MANIFEST.json",
+                                           "size":  361,
+                                           "sha256":  "d61b91b08d84b86a96801e7bcb2c0f66f30523353a85abc195d2dfebadb62487"
+                                       }
+               }
 }
