@@ -24,6 +24,11 @@ assert.match(js, /updateMissing/);
 assert.match(js, /faqA5:/);
 assert.match(html, /id="setupAssetStatus"/);
 assert.match(html, /id="updateAssetStatus"/);
+assert.match(html, /rel="canonical" href="https:\/\/funtha\.github\.io\/BinderGTAV\/"/);
+assert.match(html, /name="robots" content="index,follow/);
+assert.match(html, /application\/ld\+json/);
+assert.match(js, /applyLanguage\('en', false\)/);
+assert.doesNotMatch(js, /Show the chooser immediately/);
 assert.match(html, /data-i18n="faqA5"/);
 assert.match(css, /\.asset-status\.available/);
 assert.match(readme, /Binder-Windows-x64-Setup\.exe/);
@@ -32,7 +37,7 @@ assert.match(setup, /Binder-Windows-x64-Setup\.exe/);
 assert.match(setup, /Binder-Windows-x64-Update\.exe/);
 assert.doesNotMatch(readme + setup, /downloads? the installer in the background/i);
 
-for (const file of ['assets/binder-logo.png', 'assets/site.css', 'assets/site.js', '.nojekyll']) {
+for (const file of ['assets/binder-logo.png', 'assets/site.css', 'assets/site.js', '.nojekyll', 'robots.txt', 'sitemap.xml']) {
   assert.ok(existsSync(join(root, file)), `Missing website asset: ${file}`);
 }
 
@@ -41,4 +46,8 @@ assert.match(js, /const translations = \{\s*en:/);
 assert.match(js, /\n    uk:/);
 assert.doesNotMatch(js, /\n\s*ru:/);
 
-console.log('PASS: Binder website release wiring, Setup/Update separation, language dictionaries, and local assets.');
+const sitemap = read('sitemap.xml');
+const robots = read('robots.txt');
+assert.match(sitemap, /https:\/\/funtha\.github\.io\/BinderGTAV\//);
+assert.match(robots, /Sitemap: https:\/\/funtha\.github\.io\/BinderGTAV\/sitemap\.xml/);
+console.log('PASS: Binder website release wiring, Setup/Update separation, SEO metadata, sitemap, robots, language dictionaries, and local assets.');

@@ -86,7 +86,7 @@
     const target = $('#currentLanguage');
     if (target) target.textContent = language.toUpperCase();
   }
-  function applyLanguage(nextLanguage) {
+  function applyLanguage(nextLanguage, persistChoice = true) {
     language = nextLanguage === 'uk' ? 'uk' : 'en';
     document.documentElement.lang = language;
     const dictionary = translations[language];
@@ -96,7 +96,7 @@
     });
     updateLanguageButton();
     if (latestReleaseData && latestRepositoryData) updateReleaseCard(latestReleaseData, latestRepositoryData);
-    safeSet(LANGUAGE_KEY, language);
+    if (persistChoice) safeSet(LANGUAGE_KEY, language);
     $('#languageOverlay').hidden = true;
     document.body.classList.remove('language-open');
     document.title = language === 'uk' ? 'Binder — офіційний сайт' : 'Binder — Official website';
@@ -236,8 +236,10 @@
     if (savedLanguage === 'uk' || savedLanguage === 'en') {
       applyLanguage(savedLanguage);
     } else {
-      // Show the chooser immediately, then add a country recommendation.
-      openLanguagePicker();
+      // Keep the page content visible to visitors and search crawlers.
+      // The language chooser remains available from the header; country lookup
+      // only highlights a suggestion and never redirects or changes the page.
+      applyLanguage('en', false);
       void getSuggestedLanguage().then(nextLanguage => {
         suggestedLanguage = nextLanguage;
         suggestionReady = true;

@@ -2,6 +2,19 @@
 
 Bilingual static GitHub Pages site for Binder. Publish this archive directly to the repository root (`main` → `/(root)`).
 
+## Search engines (Google Search Console)
+
+The site includes a canonical URL, index/follow robots metadata, Open Graph/Twitter metadata, `SoftwareApplication` structured data, `robots.txt`, and a one-page `sitemap.xml`. The first-visit language chooser no longer blocks the page: English content is visible by default, the language picker remains available in the header, and the IP-based country lookup only highlights a suggested language. It does not redirect visitors or automatically switch languages.
+
+After publishing the files to GitHub Pages:
+
+1. Open Google Search Console and select the verified URL-prefix property `https://funtha.github.io/BinderGTAV/`.
+2. Open **Sitemaps** and submit `sitemap.xml`. The full sitemap URL is `https://funtha.github.io/BinderGTAV/sitemap.xml`.
+3. Use **URL inspection** for `https://funtha.github.io/BinderGTAV/` and select **Request indexing**.
+4. Check the Pages/Indexing report later for crawl or indexing issues. Submission is a request, not a guarantee or instant inclusion in Google results.
+
+Do not add `www` or an `http` version for this GitHub Pages project URL. A domain property for `github.io` is not necessary if the verified URL-prefix property already covers this exact site.
+
 ## Files
 
 Upload the contents of this folder directly to the website repository root: `index.html`, `site-config.js`, `.nojekyll`, and `assets/`.

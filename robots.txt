@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://funtha.github.io/BinderGTAV/sitemap.xml
