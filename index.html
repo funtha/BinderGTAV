@@ -180,24 +180,36 @@
           <div class="release-version-row"><span data-i18n="latestVersion">LATEST VERSION</span><b id="releaseName">—</b></div>
           <div class="release-date" id="releaseDate" data-i18n="releaseWaiting">The latest version information will appear here automatically.</div>
           <div class="release-assets" aria-live="polite">
-            <div id="setupAssetStatus" class="asset-status">Windows installer status</div>
-            <div id="updateAssetStatus" class="asset-status">In-app update status</div>
-            <div id="manifestAssetStatus" class="asset-status">Stable update channel status</div>
+            <div id="setupAssetStatus" class="asset-status" data-i18n="setupStatusLabel">Windows installer</div>
+            <div id="updateAssetStatus" class="asset-status" data-i18n="updateStatusLabel">In-app update package</div>
+            <div id="manifestAssetStatus" class="asset-status" data-i18n="manifestStatusLabel">Stable update channel</div>
           </div>
           <div class="release-integrity" aria-live="polite">
-            <div><span id="setupDigestLabel">Installer SHA-256</span><code id="setupDigest">—</code><small id="setupSize">—</small></div>
-            <div><span id="updateDigestLabel">Update package SHA-256</span><code id="updateDigest">—</code><small id="updateSize">—</small></div>
+            <div><span id="setupDigestLabel" data-i18n="setupDigestLabel">Installer SHA-256</span><code id="setupDigest">—</code><small id="setupSize">—</small></div>
+            <div><span id="updateDigestLabel" data-i18n="updateDigestLabel">Update package SHA-256</span><code id="updateDigest">—</code><small id="updateSize">—</small></div>
           </div>
           <p class="release-notes" id="releaseNotes" hidden></p>
           <a class="button button-primary release-download disabled" id="downloadButton" href="#" aria-disabled="true"><span data-i18n="downloadInstaller">Download Windows installer</span><span class="button-arrow">↓</span></a>
           <div class="release-actions">
-            <a class="release-link" id="releasePageLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open official GitHub release ↗</a>
-            <button class="release-refresh" id="refreshReleaseButton" type="button">Refresh update status</button>
+            <button class="release-refresh" id="refreshReleaseButton" type="button"><span data-i18n="refreshUpdateStatus">Refresh status</span></button>
           </div>
           <div class="release-error" id="releaseError" role="status" aria-live="polite"></div>
         </div>
       </div>
-      <p class="download-disclaimer" data-i18n="downloadDisclaimer">Only download Binder from the official release page. Back up your profiles before installing a new version.</p>
+      <p class="download-disclaimer" data-i18n="downloadDisclaimer">Use the website installer for a first installation or manual repair. For normal updates, use the update prompt inside Binder.</p>
+      <section class="install-guide" aria-labelledby="installGuideTitle">
+        <div class="install-guide-heading">
+          <div class="eyebrow" data-i18n="installEyebrow">FIRST INSTALLATION</div>
+          <h3 id="installGuideTitle" data-i18n="installTitle">Install Binder in three steps</h3>
+          <p data-i18n="installLead">The website provides the Setup installer. The separate Update package is used only by Binder.</p>
+        </div>
+        <ol class="install-step-list">
+          <li><span class="install-step-number">01</span><div><b data-i18n="installStep1Title">Download the Windows installer</b><small data-i18n="installStep1Text">Use the Download installer button above.</small></div></li>
+          <li><span class="install-step-number">02</span><div><b data-i18n="installStep2Title">Open the downloaded file</b><small data-i18n="installStep2Text">Run Binder-Windows-x64-Setup.exe.</small></div></li>
+          <li><span class="install-step-number">03</span><div><b data-i18n="installStep3Title">Complete setup</b><small data-i18n="installStep3Text">Follow the installer prompts, then launch Binder.</small></div></li>
+        </ol>
+        <p class="install-existing"><b data-i18n="installExistingTitle">Already have Binder?</b> <span data-i18n="installExistingText">Open Binder and use its built-in update prompt. Use the website installer only for a first installation or manual repair.</span></p>
+      </section>
     </section>
 
     <section class="section faq-section page-width" id="faq">
@@ -222,13 +234,13 @@
       <div class="language-brand"><img src="./assets/binder-logo.png" alt="Binder logo"><span>BINDER</span></div>
       <div class="language-kicker">WELCOME / ВІТАЄМО</div>
       <h2 id="languageTitle">Choose your language<br><span>Оберіть мову</span></h2>
-      <p class="language-description">Select the website language. You can change it at any time.</p>
+      <p class="language-description" data-i18n="languageDescription">Choose the language used across this website. You can change it at any time.</p>
       <p class="language-privacy" data-i18n="languagePrivacy">The suggested language is based on your country from your public IP address. Exact location is not requested.</p>
       <div class="language-options">
         <button class="language-option" type="button" data-language="uk"><span class="language-flag">UA</span><span><b>Українська</b><small id="ukHint">Мова сайту</small></span><span class="language-arrow">↗</span></button>
         <button class="language-option" type="button" data-language="en"><span class="language-flag flag-en">EN</span><span><b>English</b><small id="enHint">Website language</small></span><span class="language-arrow">↗</span></button>
       </div>
-      <div class="language-footer"><span class="language-lock">◇</span><span>YOUR CHOICE IS SAVED ON THIS DEVICE</span></div>
+      <div class="language-footer"><span class="language-lock">◇</span><span data-i18n="languageSaved">YOUR CHOICE IS SAVED ON THIS DEVICE</span></div>
     </div>
   </div>
 </body>
