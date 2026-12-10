@@ -15,11 +15,11 @@
       featuresEyebrow:'MADE FOR YOUR WORKFLOW',featuresTitle:'Everything in its place.',featuresLead:'A focused desktop companion for managing the commands and profiles you use in GTA V and RAGE MP.',
       featureProfilesTitle:'Profiles by project',featureProfilesText:'Keep separate profiles for countries, servers and GTA V editions. Switch projects without mixing their binds.',featureHotkeysTitle:'Global hotkeys',featureHotkeysText:'Assign key combinations to saved text. Binder checks shortcut conflicts and monitors registration health.',featureDetectionTitle:'Game detection',featureDetectionText:'Detects GTA V Legacy and Enhanced processes, with separate RAGE MP diagnostics and project matching.',featureDeliveryTitle:'Controlled text delivery',featureDeliveryText:'Choose fast clipboard paste or simulated typing. Sending is restricted to the matching GTA edition in the foreground.',featureBackupTitle:'Import & backup',featureBackupText:'Export and import .binder profiles, with backup and restore support for your saved configuration.',featureTrayTitle:'Quiet in the tray',featureTrayText:'Keep Binder out of the way. Minimise it to the Windows system tray and bring it back when needed.',deliveryPaste:'Fast paste',deliveryTyping:'Unicode typing',trayPreviewText:'System tray',
       compatEyebrow:'BUILT FOR WINDOWS',compatTitle:'Ready for your GTA V setup.',compatLead:'Binder is a Windows desktop app designed around GTA V Legacy, GTA V Enhanced and RAGE MP workflows.',compatNote:'Binder manages profiles and input shortcuts. It does not install, patch or downgrade GTA V. Server support for each game edition should be confirmed with the server operator.',compatMatrix:'COMPATIBILITY',compatStable:'Supported targets',compatWindows:'64-bit desktop',compatRage:'Client and session diagnostics',compatFootnote:'Game edition and server support may differ. Choose the matching profile in Binder.',
-      downloadEyebrow:'GET THE OFFICIAL BUILD',downloadTitle:'Bring your setup together.',downloadLead:'Download Binder from the official GitHub release. The latest published build will appear here automatically.',officialBadge:'OFFICIAL',windowsX64:'Windows · x64',releaseLoading:'Connecting to GitHub Releases…',latestVersion:'LATEST VERSION',releaseWaiting:'Release information will appear when GitHub is connected.',downloadInstaller:'Download Windows installer',viewRelease:'View all releases on GitHub ↗',downloadDisclaimer:'Only download Binder from the official release page. Back up your profiles before installing a new version.',
-      faqEyebrow:'GOOD TO KNOW',faqTitle:'Questions, answered.',faqLead:'A few things to know before installing Binder.',faqQ1:'What is Binder?',faqA1:'Binder is a Windows desktop profile and hotkey manager for GTA V Legacy, GTA V Enhanced and RAGE MP. It helps organise saved text commands by project and game edition.',faqQ2:'Does Binder modify GTA V files?',faqA2:'No. Binder does not install, patch or downgrade GTA V. It manages local profiles and sends configured text only when the matching GTA V edition is the active foreground window.',faqQ3:'Can I use the same profile for Legacy and Enhanced?',faqA3:'Binder keeps separate profile targets for GTA V Legacy and Enhanced. Select the matching edition and project so that binds are not mixed between profiles.',faqQ4:'Will my profiles be deleted when Binder updates?',faqA4:'The current release keeps the existing application identifier and profile storage location. Still, export a .binder backup before installing any update.',faqQ5:'How will automatic updates work?',faqA5:'The website and Binder check the newest public GitHub Release. Binder can download a verified installer in the background, but installation always remains a separate user action.',
+      downloadEyebrow:'GET THE OFFICIAL BUILD',downloadTitle:'Bring your setup together.',downloadLead:'Get the official Windows installer for a first install or manual repair. Binder uses a separate verified update package for in-app updates.',officialBadge:'OFFICIAL',windowsX64:'Windows · x64',releaseLoading:'Checking for the latest Binder version…',latestVersion:'LATEST VERSION',releaseWaiting:'The latest version information will appear here automatically.',downloadInstaller:'Download installer · first install',downloadDisclaimer:'Use this website download for first installation or manual repair. Existing users should update from inside Binder.',
+      faqEyebrow:'GOOD TO KNOW',faqTitle:'Questions, answered.',faqLead:'A few things to know before installing Binder.',faqQ1:'What is Binder?',faqA1:'Binder is a Windows desktop profile and hotkey manager for GTA V Legacy, GTA V Enhanced and RAGE MP. It helps organise saved text commands by project and game edition.',faqQ2:'Does Binder modify GTA V files?',faqA2:'No. Binder does not install, patch or downgrade GTA V. It manages local profiles and sends configured text only when the matching GTA V edition is the active foreground window.',faqQ3:'Can I use the same profile for Legacy and Enhanced?',faqA3:'Binder keeps separate profile targets for GTA V Legacy and Enhanced. Select the matching edition and project so that binds are not mixed between profiles.',faqQ4:'Will my profiles be deleted when Binder updates?',faqA4:'The current release keeps the existing application identifier and profile storage location. Still, export a .binder backup before installing any update.',faqQ5:'How will automatic updates work?',faqA5:'The website downloads the Setup package for first-time installation or manual repair. Inside Binder, the updater checks for a verified Update package, checks its SHA-256 and version, then waits for you to choose Apply update. It does not launch the Setup installer.',
       languagePrivacy:'The suggested language uses your public IP address to estimate your country only. The site does not request GPS or exact location.',
       footerLine:"Made for your GTA V workflow. Use responsibly and follow your server's rules.",footerFaq:'FAQ',footerVersion:'Windows x64',languageSaved:'YOUR CHOICE IS SAVED ON THIS DEVICE',
-      noRepo:'GitHub repository is not connected yet.',noRelease:'No published release was found.',releaseError:'Could not load release information. Open GitHub Releases to check manually.',downloadMissing:'The latest release has no Windows installer asset yet.',releasePublished:'Published',recommended:'Suggested for your region',manualChoice:'Choose your language'
+      noRepo:'The update source is not configured yet.',noRelease:'No published release was found.',releaseError:'Could not load the latest version information. Please try again later.',downloadMissing:'The latest release is missing Binder-Windows-x64-Setup.exe. The download is unavailable until the release is complete.',setupReady:'Windows installer is available',updateReady:'In-app update package is available',updateMissing:'Warning: the in-app update package is missing from this release.',setupMissing:'The Windows installer is missing from this release.',releasePublished:'Published',recommended:'Suggested for your region',manualChoice:'Choose your language'
     },
     uk: {
       navFeatures:'Можливості',navCompatibility:'Сумісність',navDownload:'Завантажити',navFaq:'Питання',getBinder:'Завантажити Binder',
@@ -28,18 +28,19 @@
       featuresEyebrow:'ДЛЯ ТВОГО ІГРОВОГО ПРОЦЕСУ',featuresTitle:'Усе на своїх місцях.',featuresLead:'Зручний помічник для керування командами та профілями, які ти використовуєш у GTA V та RAGE MP.',
       featureProfilesTitle:'Профілі за проєктами',featureProfilesText:'Окремі профілі для країн, серверів та редакцій GTA V. Перемикай проєкти, не змішуючи їхні біни.',featureHotkeysTitle:'Глобальні гарячі клавіші',featureHotkeysText:'Призначай комбінації клавіш для збереженого тексту. Binder перевіряє конфлікти та стан реєстрації клавіш.',featureDetectionTitle:'Виявлення гри',featureDetectionText:'Виявляє процеси GTA V Legacy та Enhanced, окремо перевіряє RAGE MP і зіставляє проєкт.',featureDeliveryTitle:'Контроль надсилання тексту',featureDeliveryText:'Обирай швидку вставку з буфера або посимвольне введення. Надсилання дозволене лише у відповідне активне вікно GTA.',featureBackupTitle:'Імпорт і резервні копії',featureBackupText:'Експортуй та імпортуй профілі .binder, створюй резервні копії й відновлюй свої налаштування.',featureTrayTitle:'Працює з трея',featureTrayText:'Згорни Binder у системний трей Windows і повертай програму на екран, коли вона потрібна.',deliveryPaste:'Швидка вставка',deliveryTyping:'Unicode-введення',trayPreviewText:'Системний трей',
       compatEyebrow:'СТВОРЕНО ДЛЯ WINDOWS',compatTitle:'Готовий до твого налаштування GTA V.',compatLead:'Binder — настільна програма для Windows, створена для роботи з GTA V Legacy, GTA V Enhanced та RAGE MP.',compatNote:'Binder керує профілями та комбінаціями клавіш. Програма не встановлює, не патчить і не знижує версію GTA V. Підтримку конкретної редакції гри на сервері потрібно уточнити в адміністрації сервера.',compatMatrix:'СУМІСНІСТЬ',compatStable:'Підтримувані цілі',compatWindows:'64-бітна система',compatRage:'Діагностика клієнта та сесії',compatFootnote:'Редакція гри та підтримка сервера можуть відрізнятися. Обери відповідний профіль у Binder.',
-      downloadEyebrow:'ОФІЦІЙНА ВЕРСІЯ',downloadTitle:'Усе необхідне — в одному місці.',downloadLead:'Завантажуй Binder з офіційного GitHub-релізу. Інформація про найновішу опубліковану збірку з’являтиметься тут автоматично.',officialBadge:'ОФІЦІЙНО',windowsX64:'Windows · x64',releaseLoading:'Підключення до GitHub Releases…',latestVersion:'ОСТАННЯ ВЕРСІЯ',releaseWaiting:'Інформація про реліз з’явиться після підключення GitHub.',downloadInstaller:'Завантажити інсталятор Windows',viewRelease:'Усі релізи на GitHub ↗',downloadDisclaimer:'Завантажуй Binder лише з офіційної сторінки релізів. Перед встановленням нової версії зроби резервну копію профілів.',
-      faqEyebrow:'КОРИСНО ЗНАТИ',faqTitle:'Відповіді на запитання.',faqLead:'Кілька важливих речей перед встановленням Binder.',faqQ1:'Що таке Binder?',faqA1:'Binder — настільна програма для Windows для керування профілями та гарячими клавішами в GTA V Legacy, GTA V Enhanced і RAGE MP. Вона допомагає впорядкувати збережені текстові команди за проєктами та редакціями гри.',faqQ2:'Чи змінює Binder файли GTA V?',faqA2:'Ні. Binder не встановлює, не патчить і не знижує версію GTA V. Програма керує локальними профілями та надсилає налаштований текст лише тоді, коли відповідна редакція GTA V є активним вікном.',faqQ3:'Чи можна використовувати один профіль для Legacy та Enhanced?',faqA3:'Binder зберігає окремі цілі профілю для GTA V Legacy та Enhanced. Обирай відповідну редакцію та проєкт, щоб біни не змішувалися між профілями.',faqQ4:'Чи зникнуть мої профілі після оновлення Binder?',faqA4:'Поточний реліз зберігає наявний ідентифікатор програми та розташування даних профілів. Проте перед кожним оновленням радимо експортувати резервну копію .binder.',faqQ5:'Як працюватимуть автоматичні оновлення?',faqA5:'Сайт автоматично читає найновіший публічний GitHub Release. Оновлення всередині програми — окрема функція; її буде додано після налаштування Tauri Updater, ключа підпису та перевірки артефактів релізу.',
+      downloadEyebrow:'ОФІЦІЙНА ВЕРСІЯ',downloadTitle:'Усе необхідне — в одному місці.',downloadLead:'Завантаж офіційний інсталятор Windows для першого встановлення або ручного відновлення. Для оновлення всередині Binder використовується окремий перевірений пакет.',officialBadge:'ОФІЦІЙНО',windowsX64:'Windows · x64',releaseLoading:'Перевірка останньої версії Binder…',latestVersion:'ОСТАННЯ ВЕРСІЯ',releaseWaiting:'Інформація про останню версію з’явиться тут автоматично.',downloadInstaller:'Завантажити інсталятор · перше встановлення',downloadDisclaimer:'Завантажуй інсталятор із сайту для першого встановлення або ручного відновлення. Для звичайного оновлення використовуй Binder.',
+      faqEyebrow:'КОРИСНО ЗНАТИ',faqTitle:'Відповіді на запитання.',faqLead:'Кілька важливих речей перед встановленням Binder.',faqQ1:'Що таке Binder?',faqA1:'Binder — настільна програма для Windows для керування профілями та гарячими клавішами в GTA V Legacy, GTA V Enhanced і RAGE MP. Вона допомагає впорядкувати збережені текстові команди за проєктами та редакціями гри.',faqQ2:'Чи змінює Binder файли GTA V?',faqA2:'Ні. Binder не встановлює, не патчить і не знижує версію GTA V. Програма керує локальними профілями та надсилає налаштований текст лише тоді, коли відповідна редакція GTA V є активним вікном.',faqQ3:'Чи можна використовувати один профіль для Legacy та Enhanced?',faqA3:'Binder зберігає окремі цілі профілю для GTA V Legacy та Enhanced. Обирай відповідну редакцію та проєкт, щоб біни не змішувалися між профілями.',faqQ4:'Чи зникнуть мої профілі після оновлення Binder?',faqA4:'Поточний реліз зберігає наявний ідентифікатор програми та розташування даних профілів. Проте перед кожним оновленням радимо експортувати резервну копію .binder.',faqQ5:'Як працюватимуть автоматичні оновлення?',faqA5:'Сайт завантажує Setup для першого встановлення або ручного відновлення. Усередині Binder програма перевіряє наявність перевіреного пакета Update, звіряє SHA-256 і версію, а потім чекає на твоє підтвердження «Застосувати оновлення». Звичайний Setup для цього не запускається.',
       languagePrivacy:'Рекомендована мова визначається лише за країною, приблизно встановленою за вашою публічною IP-адресою. Сайт не запитує GPS або точне місцезнаходження.',
       footerLine:'Створено для GTA V. Користуйся відповідально та дотримуйся правил свого сервера.', footerFaq:'Питання',footerVersion:'Windows x64',languageSaved:'ТВІЙ ВИБІР ЗБЕРЕЖЕНО НА ЦЬОМУ ПРИСТРОЇ',
-      noRepo:'Репозиторій GitHub ще не підключено.',noRelease:'Опублікованих релізів не знайдено.',releaseError:'Не вдалося завантажити інформацію про реліз. Перевір GitHub Releases вручну.',downloadMissing:'У найновішому релізі поки немає інсталятора Windows.',releasePublished:'Опубліковано',recommended:'Рекомендовано для твого регіону',manualChoice:'Обери мову'
+      noRepo:'Джерело оновлень ще не налаштовано.',noRelease:'Опублікованих релізів не знайдено.',releaseError:'Не вдалося завантажити інформацію про останню версію. Спробуй пізніше.',downloadMissing:'У найновішому релізі немає Binder-Windows-x64-Setup.exe. Завантаження буде доступне після завершення релізу.',setupReady:'Інсталятор Windows доступний',updateReady:'Пакет оновлення Binder доступний',updateMissing:'Увага: у цьому релізі немає пакета оновлення Binder.',setupMissing:'У цьому релізі немає інсталятора Windows.',releasePublished:'Опубліковано',recommended:'Рекомендовано для твого регіону',manualChoice:'Обери мову'
     }
   };
 
   let language = 'en';
   let suggestedLanguage = 'en';
   let suggestionReady = false;
-  let releasePageUrl = '#download';
+  let latestReleaseData = null;
+  let latestRepositoryData = null;
 
   function safeGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
   function safeSet(key, value) { try { localStorage.setItem(key, value); } catch { /* Storage can be disabled. */ } }
@@ -94,6 +95,7 @@
       if (Object.prototype.hasOwnProperty.call(dictionary, key)) node.innerHTML = dictionary[key];
     });
     updateLanguageButton();
+    if (latestReleaseData && latestRepositoryData) updateReleaseCard(latestReleaseData, latestRepositoryData);
     safeSet(LANGUAGE_KEY, language);
     $('#languageOverlay').hidden = true;
     document.body.classList.remove('language-open');
@@ -119,10 +121,11 @@
     try { return new Intl.DateTimeFormat(language === 'uk' ? 'uk-UA' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' }).format(date); }
     catch { return date.toLocaleDateString(); }
   }
-  function selectInstallerAsset(assets) {
+  function findReleaseAsset(assets, configuredName) {
     if (!Array.isArray(assets)) return null;
-    const wanted = String(config.installerAssetName || '').toLowerCase();
-    return assets.find(asset => String(asset.name || '').toLowerCase() === wanted) || null;
+    const wanted = String(configuredName || '').trim().toLowerCase();
+    if (!wanted) return null;
+    return assets.find(asset => String(asset.name || '').trim().toLowerCase() === wanted) || null;
   }
   function updateReleaseCard(release, repo) {
     if (!release || !release.tag_name) {
@@ -130,12 +133,11 @@
       $('#releaseError').textContent = textFor('noRelease');
       return;
     }
+    latestReleaseData = release;
+    latestRepositoryData = repo;
     const version = String(release.tag_name).replace(/^v/i, '');
-    const asset = selectInstallerAsset(release.assets);
-    const releaseUrl = release.html_url || `${repo.url}/releases`;
-    releasePageUrl = releaseUrl;
-    $('#releasePageLink').href = releaseUrl;
-    $('#footerGithub').href = repo.url;
+    const asset = findReleaseAsset(release.assets, config.installerAssetName);
+    const updateAsset = findReleaseAsset(release.assets, config.updateAssetName);
     $('#releaseVersion').textContent = version;
     $('#releaseName').textContent = release.name || release.tag_name;
     $('#releaseDate').textContent = `${textFor('releasePublished')}: ${formatDate(release.published_at)}`;
@@ -143,7 +145,19 @@
     $('#releaseNotes').textContent = notes;
     $('#releaseNotes').hidden = !notes;
     $('#releaseStatus').textContent = release.prerelease ? (language === 'uk' ? 'Попередній реліз' : 'Pre-release') : (language === 'uk' ? 'Реліз доступний' : 'Release available');
-    $('#releaseSignal').classList.add('ready');
+    $('#releaseSignal').classList.toggle('ready', Boolean(asset && asset.browser_download_url && updateAsset && updateAsset.browser_download_url));
+    const setupStatus = $('#setupAssetStatus');
+    const updateStatus = $('#updateAssetStatus');
+    if (setupStatus) {
+      setupStatus.textContent = asset && asset.browser_download_url ? `✓ ${textFor('setupReady')}` : `✕ ${textFor('setupMissing')}`;
+      setupStatus.classList.toggle('available', Boolean(asset && asset.browser_download_url));
+      setupStatus.classList.toggle('missing', !(asset && asset.browser_download_url));
+    }
+    if (updateStatus) {
+      updateStatus.textContent = updateAsset && updateAsset.browser_download_url ? `✓ ${textFor('updateReady')}` : `! ${textFor('updateMissing')}`;
+      updateStatus.classList.toggle('available', Boolean(updateAsset && updateAsset.browser_download_url));
+      updateStatus.classList.toggle('missing', !(updateAsset && updateAsset.browser_download_url));
+    }
     if (asset && asset.browser_download_url) {
       const button = $('#downloadButton');
       button.href = asset.browser_download_url;
@@ -151,28 +165,24 @@
       button.rel = 'noopener noreferrer';
       button.setAttribute('aria-disabled', 'false');
       button.classList.remove('disabled');
-      $('#releaseError').textContent = '';
+      $('#releaseError').textContent = updateAsset && updateAsset.browser_download_url ? '' : textFor('updateMissing');
     } else {
-      $('#downloadButton').href = releaseUrl;
-      $('#downloadButton').setAttribute('aria-disabled', 'false');
-      $('#downloadButton').classList.remove('disabled');
+      const button = $('#downloadButton');
+      button.href = '#download';
+      button.removeAttribute('target');
+      button.removeAttribute('rel');
+      button.setAttribute('aria-disabled', 'true');
+      button.classList.add('disabled');
       $('#releaseError').textContent = textFor('downloadMissing');
     }
   }
   async function loadLatestRelease() {
     const repo = getConfiguredRepository();
-    const githubReleaseLink = $('#releasePageLink');
-    const footerGithub = $('#footerGithub');
     if (!repo) {
       setReleaseStatus(textFor('noRepo'));
       $('#releaseError').textContent = textFor('noRepo');
-      githubReleaseLink.href = '#download';
-      footerGithub.href = '#download';
       return;
     }
-    releasePageUrl = `${repo.url}/releases`;
-    githubReleaseLink.href = releasePageUrl;
-    footerGithub.href = repo.url;
     const cacheKey = `${RELEASE_CACHE_KEY}:${repo.owner}/${repo.repo}`;
     let cached = null;
     try { cached = JSON.parse(safeGet(cacheKey) || 'null'); } catch { cached = null; }
@@ -194,7 +204,6 @@
         $('#releaseError').textContent = textFor('releaseError');
         $('#releaseDate').textContent = String(error?.message || '');
       }
-      $('#releasePageLink').href = releasePageUrl;
     }
   }
 
