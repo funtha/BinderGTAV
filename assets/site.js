@@ -41,6 +41,7 @@
   let suggestionReady = false;
   let latestReleaseData = null;
   let latestRepositoryData = null;
+  let latestManifestData = null;
 
   function safeGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
   function safeSet(key, value) { try { localStorage.setItem(key, value); } catch { /* Storage can be disabled. */ } }
@@ -95,7 +96,13 @@
       if (Object.prototype.hasOwnProperty.call(dictionary, key)) node.innerHTML = dictionary[key];
     });
     updateLanguageButton();
-    if (latestReleaseData && latestRepositoryData) updateReleaseCard(latestReleaseData, latestRepositoryData);
+    const refreshButton = $('#refreshReleaseButton');
+    if (refreshButton) refreshButton.textContent = language === 'uk' ? 'Оновити статус каналу' : 'Refresh update status';
+    const setupDigestLabel = $('#setupDigestLabel');
+    const updateDigestLabel = $('#updateDigestLabel');
+    if (setupDigestLabel) setupDigestLabel.textContent = language === 'uk' ? 'SHA-256 інсталятора' : 'Installer SHA-256';
+    if (updateDigestLabel) updateDigestLabel.textContent = language === 'uk' ? 'SHA-256 пакета оновлення' : 'Update package SHA-256';
+    if (latestReleaseData && latestRepositoryData && latestManifestData) updateReleaseCard(latestReleaseData, latestRepositoryData, latestManifestData);
     if (persistChoice) safeSet(LANGUAGE_KEY, language);
     $('#languageOverlay').hidden = true;
     document.body.classList.remove('language-open');
@@ -127,56 +134,113 @@
     if (!wanted) return null;
     return assets.find(asset => String(asset.name || '').trim().toLowerCase() === wanted) || null;
   }
-  function updateReleaseCard(release, repo) {
-    if (!release || !release.tag_name) {
-      setReleaseStatus(textFor('noRelease'));
-      $('#releaseError').textContent = textFor('noRelease');
-      return;
-    }
+  function normalizeTag(value) {
+    const text = String(value || '').trim().replace(/^v/i, '');
+    return /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(text) ? text : '';
+  }
+  function validDigest(value) { return /^[a-f0-9]{64}$/i.test(String(value || '')); }
+  function formatBytes(value) {
+    const bytes = Number(value);
+    if (!Number.isFinite(bytes) || bytes < 0) return '—';
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+  function channelAsset(value, expectedName, tag) {
+    if (!value || value.file !== expectedName || !validDigest(value.sha256) || !Number.isSafeInteger(Number(value.size)) || Number(value.size) < 1) return null;
+    let url;
+    try { url = new URL(value.url); } catch { return null; }
+    const expectedPath = `/funtha/BinderGTAV/releases/download/${tag}/${expectedName}`;
+    if (url.protocol !== 'https:' || url.hostname !== 'github.com' || url.pathname !== expectedPath) return null;
+    return { file: value.file, url: url.href, size: Number(value.size), sha256: value.sha256.toLowerCase() };
+  }
+  function validateStableManifest(manifest) {
+    if (!manifest || manifest.schemaVersion !== 1 || manifest.channel !== 'stable') throw new Error('Stable update manifest has an unsupported schema or channel.');
+    const manifestVersion = normalizeTag(manifest.version);
+    const tagVersion = normalizeTag(manifest.tag);
+    if (!manifestVersion || manifestVersion !== tagVersion) throw new Error('Stable update manifest version and release tag do not match.');
+    const assets = manifest.assets || {};
+    const tag = `v${manifestVersion}`;
+    const setup = channelAsset(assets.setup, config.installerAssetName, tag);
+    const update = channelAsset(assets.inAppUpdate, config.updateAssetName, tag);
+    const releaseManifest = channelAsset(assets.releaseManifest, config.releaseManifestAssetName, tag);
+    if (!setup || !update || !releaseManifest) throw new Error('Stable update manifest is missing a valid Setup, Update or release manifest asset.');
+    let releaseUrl;
+    try { releaseUrl = new URL(manifest.releaseUrl); } catch { throw new Error('Stable update manifest release URL is invalid.'); }
+    if (releaseUrl.protocol !== 'https:' || releaseUrl.hostname !== 'github.com' || releaseUrl.pathname !== `/funtha/BinderGTAV/releases/tag/${tag}`) throw new Error('Stable update manifest release URL is not trusted.');
+    return { version: manifestVersion, tag, releaseUrl: releaseUrl.href, setup, inAppUpdate: update, releaseManifest };
+  }
+  function setDigest(prefix, asset) {
+    const digest = $(`#${prefix}Digest`);
+    const size = $(`#${prefix}Size`);
+    if (digest) digest.textContent = asset ? asset.sha256 : '—';
+    if (size) size.textContent = asset ? formatBytes(asset.size) : '—';
+  }
+  function updateReleaseCard(release, repo, rawManifest) {
+    if (!release || !release.tag_name) throw new Error(textFor('noRelease'));
+    const channel = validateStableManifest(rawManifest);
+    const apiVersion = normalizeTag(release.tag_name);
+    if (!apiVersion || apiVersion !== channel.version) throw new Error(`Update channel mismatch: GitHub latest is ${release.tag_name}, stable manifest is ${channel.tag}.`);
+    if (release.draft || release.prerelease) throw new Error('The latest GitHub release is not a stable public release.');
+    const apiSetup = findReleaseAsset(release.assets, config.installerAssetName);
+    const apiUpdate = findReleaseAsset(release.assets, config.updateAssetName);
+    const apiManifest = findReleaseAsset(release.assets, config.releaseManifestAssetName);
+    const compareAsset = (api, declared) => Boolean(api && api.browser_download_url && Number(api.size) === declared.size && String(api.digest || '').toLowerCase() === `sha256:${declared.sha256}` && api.browser_download_url === declared.url);
+    const setupValid = compareAsset(apiSetup, channel.setup);
+    const updateValid = compareAsset(apiUpdate, channel.inAppUpdate);
+    const manifestValid = compareAsset(apiManifest, channel.releaseManifest);
+    const allValid = setupValid && updateValid && manifestValid;
+
     latestReleaseData = release;
     latestRepositoryData = repo;
-    const version = String(release.tag_name).replace(/^v/i, '');
-    const asset = findReleaseAsset(release.assets, config.installerAssetName);
-    const updateAsset = findReleaseAsset(release.assets, config.updateAssetName);
-    $('#releaseVersion').textContent = version;
+    latestManifestData = rawManifest;
+    $('#releaseVersion').textContent = channel.version;
     $('#releaseName').textContent = release.name || release.tag_name;
-    $('#releaseDate').textContent = `${textFor('releasePublished')}: ${formatDate(release.published_at)}`;
+    $('#releaseDate').textContent = `${textFor('releasePublished')}: ${formatDate(release.published_at)} · ${language === 'uk' ? 'Канал' : 'Channel'}: stable`;
     const notes = String(release.body || '').trim().slice(0, 360);
     $('#releaseNotes').textContent = notes;
     $('#releaseNotes').hidden = !notes;
-    $('#releaseStatus').textContent = release.prerelease ? (language === 'uk' ? 'Попередній реліз' : 'Pre-release') : (language === 'uk' ? 'Реліз доступний' : 'Release available');
-    $('#releaseSignal').classList.toggle('ready', Boolean(asset && asset.browser_download_url && updateAsset && updateAsset.browser_download_url));
+    $('#releaseStatus').textContent = allValid
+      ? (language === 'uk' ? 'Стабільний канал перевірено' : 'Stable update channel verified')
+      : (language === 'uk' ? 'Потрібна перевірка релізу' : 'Release verification required');
+    $('#releaseSignal').classList.toggle('ready', allValid);
     const setupStatus = $('#setupAssetStatus');
     const updateStatus = $('#updateAssetStatus');
+    const manifestStatus = $('#manifestAssetStatus');
     if (setupStatus) {
-      setupStatus.textContent = asset && asset.browser_download_url ? `✓ ${textFor('setupReady')}` : `✕ ${textFor('setupMissing')}`;
-      setupStatus.classList.toggle('available', Boolean(asset && asset.browser_download_url));
-      setupStatus.classList.toggle('missing', !(asset && asset.browser_download_url));
+      setupStatus.textContent = setupValid ? `✓ ${textFor('setupReady')}` : `✕ ${language === 'uk' ? 'Інсталятор відсутній або контрольна сума не збігається' : 'Installer missing or checksum mismatch'}`;
+      setupStatus.classList.toggle('available', setupValid); setupStatus.classList.toggle('missing', !setupValid);
     }
     if (updateStatus) {
-      updateStatus.textContent = updateAsset && updateAsset.browser_download_url ? `✓ ${textFor('updateReady')}` : `! ${textFor('updateMissing')}`;
-      updateStatus.classList.toggle('available', Boolean(updateAsset && updateAsset.browser_download_url));
-      updateStatus.classList.toggle('missing', !(updateAsset && updateAsset.browser_download_url));
+      updateStatus.textContent = updateValid ? `✓ ${textFor('updateReady')}` : `✕ ${language === 'uk' ? 'Пакет оновлення відсутній або контрольна сума не збігається' : 'Update package missing or checksum mismatch'}`;
+      updateStatus.classList.toggle('available', updateValid); updateStatus.classList.toggle('missing', !updateValid);
     }
-    if (asset && asset.browser_download_url) {
-      const button = $('#downloadButton');
-      button.href = asset.browser_download_url;
+    if (manifestStatus) {
+      manifestStatus.textContent = manifestValid
+        ? `✓ ${language === 'uk' ? 'Маніфест релізу та канал синхронізовані' : 'Release manifest and update channel are in sync'}`
+        : `✕ ${language === 'uk' ? 'Маніфест релізу не збігається' : 'Release manifest mismatch'}`;
+      manifestStatus.classList.toggle('available', manifestValid); manifestStatus.classList.toggle('missing', !manifestValid);
+    }
+    setDigest('setup', setupValid ? channel.setup : null);
+    setDigest('update', updateValid ? channel.inAppUpdate : null);
+    const releaseLink = $('#releasePageLink');
+    if (releaseLink) { releaseLink.href = channel.releaseUrl; releaseLink.hidden = false; }
+    const button = $('#downloadButton');
+    if (setupValid && allValid) {
+      button.href = channel.setup.url;
       button.target = '_blank';
       button.rel = 'noopener noreferrer';
       button.setAttribute('aria-disabled', 'false');
       button.classList.remove('disabled');
-      $('#releaseError').textContent = updateAsset && updateAsset.browser_download_url ? '' : textFor('updateMissing');
+      $('#releaseError').textContent = '';
     } else {
-      const button = $('#downloadButton');
-      button.href = '#download';
-      button.removeAttribute('target');
-      button.removeAttribute('rel');
-      button.setAttribute('aria-disabled', 'true');
-      button.classList.add('disabled');
-      $('#releaseError').textContent = textFor('downloadMissing');
+      button.href = '#download'; button.removeAttribute('target'); button.removeAttribute('rel');
+      button.setAttribute('aria-disabled', 'true'); button.classList.add('disabled');
+      $('#releaseError').textContent = language === 'uk'
+        ? 'Завантаження заблоковано: дані стабільного каналу не збігаються з опублікованим GitHub Release.'
+        : 'Download blocked: stable-channel metadata does not match the published GitHub Release.';
     }
   }
-  async function loadLatestRelease() {
+  async function loadLatestRelease(options = {}) {
     const repo = getConfiguredRepository();
     if (!repo) {
       setReleaseStatus(textFor('noRepo'));
@@ -186,23 +250,32 @@
     const cacheKey = `${RELEASE_CACHE_KEY}:${repo.owner}/${repo.repo}`;
     let cached = null;
     try { cached = JSON.parse(safeGet(cacheKey) || 'null'); } catch { cached = null; }
-    if (cached && cached.savedAt && Date.now() - cached.savedAt < RELEASE_CACHE_MS && cached.release) {
-      updateReleaseCard(cached.release, repo);
-      // Revalidate in the background so new releases appear without a site redeploy.
+    if (!options.force && cached && cached.savedAt && Date.now() - cached.savedAt < RELEASE_CACHE_MS && cached.release && cached.manifest) {
+      try { updateReleaseCard(cached.release, repo, cached.manifest); } catch (error) { $('#releaseError').textContent = String(error?.message || error); }
     }
     try {
       const apiUrl = `https://api.github.com/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.repo)}/releases/latest`;
-      const response = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
-      if (response.status === 404) throw new Error('No published release or public repository found.');
-      if (!response.ok) throw new Error(`GitHub API returned ${response.status}.`);
-      const release = await response.json();
-      updateReleaseCard(release, repo);
-      safeSet(cacheKey, JSON.stringify({ savedAt: Date.now(), release }));
+      const manifestUrl = new URL(config.stableManifestUrl || './updates/stable.json', document.baseURI).href;
+      const [releaseResponse, manifestResponse] = await Promise.all([
+        fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' }),
+        fetch(manifestUrl, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+      ]);
+      if (releaseResponse.status === 404) throw new Error('No published stable GitHub release was found.');
+      if (!releaseResponse.ok) throw new Error(`GitHub API returned ${releaseResponse.status}.`);
+      if (!manifestResponse.ok) throw new Error(`Stable update manifest returned ${manifestResponse.status}.`);
+      const [release, manifest] = await Promise.all([releaseResponse.json(), manifestResponse.json()]);
+      updateReleaseCard(release, repo, manifest);
+      safeSet(cacheKey, JSON.stringify({ savedAt: Date.now(), release, manifest }));
     } catch (error) {
-      if (!cached?.release) {
+      if (!cached?.release || !cached?.manifest) {
         setReleaseStatus(textFor('releaseError'));
-        $('#releaseError').textContent = textFor('releaseError');
-        $('#releaseDate').textContent = String(error?.message || '');
+        $('#releaseError').textContent = String(error?.message || textFor('releaseError'));
+        $('#downloadButton').classList.add('disabled');
+        $('#downloadButton').setAttribute('aria-disabled', 'true');
+      } else {
+        $('#releaseError').textContent = language === 'uk'
+          ? `Не вдалося оновити перевірку; показано останні збережені дані. ${String(error?.message || '')}`
+          : `Could not refresh verification; showing the last cached data. ${String(error?.message || '')}`;
       }
     }
   }
@@ -232,13 +305,12 @@
     $('#year').textContent = String(new Date().getFullYear());
     initMobileMenu();
     initLanguagePicker();
+    $('#refreshReleaseButton')?.addEventListener('click', () => { void loadLatestRelease({ force: true }); });
     const savedLanguage = safeGet(LANGUAGE_KEY);
     if (savedLanguage === 'uk' || savedLanguage === 'en') {
       applyLanguage(savedLanguage);
     } else {
-      // Keep the page content visible to visitors and search crawlers.
-      // The language chooser remains available from the header; country lookup
-      // only highlights a suggestion and never redirects or changes the page.
+      // Keep the page visible to visitors and search crawlers; the chooser remains in the header.
       applyLanguage('en', false);
       void getSuggestedLanguage().then(nextLanguage => {
         suggestedLanguage = nextLanguage;

@@ -2,19 +2,6 @@
 
 Bilingual static GitHub Pages site for Binder. Publish this archive directly to the repository root (`main` → `/(root)`).
 
-## Search engines (Google Search Console)
-
-The site includes a canonical URL, index/follow robots metadata, Open Graph/Twitter metadata, `SoftwareApplication` structured data, `robots.txt`, and a one-page `sitemap.xml`. The first-visit language chooser no longer blocks the page: English content is visible by default, the language picker remains available in the header, and the IP-based country lookup only highlights a suggested language. It does not redirect visitors or automatically switch languages.
-
-After publishing the files to GitHub Pages:
-
-1. Open Google Search Console and select the verified URL-prefix property `https://funtha.github.io/BinderGTAV/`.
-2. Open **Sitemaps** and submit `sitemap.xml`. The full sitemap URL is `https://funtha.github.io/BinderGTAV/sitemap.xml`.
-3. Use **URL inspection** for `https://funtha.github.io/BinderGTAV/` and select **Request indexing**.
-4. Check the Pages/Indexing report later for crawl or indexing issues. Submission is a request, not a guarantee or instant inclusion in Google results.
-
-Do not add `www` or an `http` version for this GitHub Pages project URL. A domain property for `github.io` is not necessary if the verified URL-prefix property already covers this exact site.
-
 ## Files
 
 Upload the contents of this folder directly to the website repository root: `index.html`, `site-config.js`, `.nojekyll`, and `assets/`.
@@ -39,3 +26,28 @@ After publishing a new release, the website refreshes its release information au
 ## Local preview
 
 Open `index.html` in a browser. GitHub release information requires an internet connection and a public repository.
+
+## Stable update channel (manifest-first)
+
+The website now reads `updates/stable.json` as the stable channel manifest and cross-checks it against the GitHub `releases/latest` API response before enabling the Setup download. It verifies the release tag, exact asset names, SHA-256 digests, file sizes, and release download URLs. If any item disagrees, the download button is disabled rather than silently serving an inconsistent package.
+
+The `RELEASE-MANIFEST.json` asset is required alongside both EXEs. `.github/workflows/publish-update-manifest.yml` regenerates `updates/stable.json` after a stable GitHub Release is published. The workflow refuses drafts, prereleases, missing assets, missing sizes, or missing SHA-256 digests. It also supports a manual run from **Actions → Publish Binder stable update channel → Run workflow**.
+
+The public channel URL for the desktop app is:
+
+`https://funtha.github.io/BinderGTAV/updates/stable.json`
+
+For a release, attach these exact assets:
+
+- `Binder-Windows-x64-Setup.exe`
+- `Binder-Windows-x64-Update.exe`
+- `RELEASE-MANIFEST.json`
+
+The generated website manifest includes version, release URL, download URLs, sizes, and SHA-256 hashes. The page displays the two executable hashes and only enables the installer download when the website manifest and GitHub API metadata agree.
+
+### First deployment
+
+1. Upload the full archive contents to the root of `funtha/BinderGTAV`, including `.github/`, `updates/`, `scripts/`, `robots.txt`, and `sitemap.xml`.
+2. Confirm GitHub Pages is set to `main` → `/(root)`.
+3. Open **Settings → Actions → General** and ensure the workflow is allowed to write repository contents (the workflow requests `contents: write`).
+4. Run the workflow manually once to sync the current stable release into `updates/stable.json`.

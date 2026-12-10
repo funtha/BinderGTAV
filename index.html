@@ -179,9 +179,21 @@
           <div class="release-card-top"><div class="release-logo"><img src="./assets/binder-logo.png" alt="Binder"></div><div><b>Binder</b><small id="releaseStatus" data-i18n="releaseLoading">Checking for the latest Binder version…</small></div><span class="release-signal" id="releaseSignal"></span></div>
           <div class="release-version-row"><span data-i18n="latestVersion">LATEST VERSION</span><b id="releaseName">—</b></div>
           <div class="release-date" id="releaseDate" data-i18n="releaseWaiting">The latest version information will appear here automatically.</div>
-          <div class="release-assets" aria-live="polite"><div id="setupAssetStatus" class="asset-status">Windows installer status</div><div id="updateAssetStatus" class="asset-status">In-app update status</div></div>
+          <div class="release-assets" aria-live="polite">
+            <div id="setupAssetStatus" class="asset-status">Windows installer status</div>
+            <div id="updateAssetStatus" class="asset-status">In-app update status</div>
+            <div id="manifestAssetStatus" class="asset-status">Stable update channel status</div>
+          </div>
+          <div class="release-integrity" aria-live="polite">
+            <div><span id="setupDigestLabel">Installer SHA-256</span><code id="setupDigest">—</code><small id="setupSize">—</small></div>
+            <div><span id="updateDigestLabel">Update package SHA-256</span><code id="updateDigest">—</code><small id="updateSize">—</small></div>
+          </div>
           <p class="release-notes" id="releaseNotes" hidden></p>
           <a class="button button-primary release-download disabled" id="downloadButton" href="#" aria-disabled="true"><span data-i18n="downloadInstaller">Download Windows installer</span><span class="button-arrow">↓</span></a>
+          <div class="release-actions">
+            <a class="release-link" id="releasePageLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open official GitHub release ↗</a>
+            <button class="release-refresh" id="refreshReleaseButton" type="button">Refresh update status</button>
+          </div>
           <div class="release-error" id="releaseError" role="status" aria-live="polite"></div>
         </div>
       </div>

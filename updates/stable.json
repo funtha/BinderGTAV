@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "channel": "stable",
+  "tag": "v1.2.1",
+  "version": "1.2.1",
+  "releaseUrl": "https://github.com/funtha/BinderGTAV/releases/tag/v1.2.1",
+  "assets": {
+    "setup": {
+      "file": "Binder-Windows-x64-Setup.exe",
+      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.1/Binder-Windows-x64-Setup.exe",
+      "size": 3517547,
+      "sha256": "2721d61c69ec5ba8e70381e5acc5f52e4ff420f60e0767a3e104afe3218fd888"
+    },
+    "inAppUpdate": {
+      "file": "Binder-Windows-x64-Update.exe",
+      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.1/Binder-Windows-x64-Update.exe",
+      "size": 13431296,
+      "sha256": "d73a8a7f824e6a438f681fd869294f43105f22da071bd8930103304840842497"
+    },
+    "releaseManifest": {
+      "file": "RELEASE-MANIFEST.json",
+      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.1/RELEASE-MANIFEST.json",
+      "size": 361,
+      "sha256": "39a4a894935fc38b6adb807eed651790550d16bdbb6073fce2b8212a2890c9d8"
+    }
+  }
+}

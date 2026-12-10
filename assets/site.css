@@ -33,3 +33,14 @@ img, svg, video, canvas { max-width: 100%; }
   .visual-body { grid-template-columns: 78px minmax(0, 1fr); }
   .visual-content { padding-left: 9px; padding-right: 9px; }
 }
+
+/* Verified stable update-channel details */
+.release-integrity{display:grid;gap:8px;margin-top:12px;padding:10px 11px;border:1px solid #203a4d;border-radius:8px;background:#0d1e2d}
+.release-integrity>div{display:grid;grid-template-columns:1fr;gap:5px;min-width:0}
+.release-integrity span{font-size:8px;color:#90aabb;font-weight:700;letter-spacing:.35px}
+.release-integrity code{display:block;overflow-wrap:anywhere;word-break:break-all;color:#b6d6e5;font:9px/1.55 Consolas,"Courier New",monospace;user-select:all}
+.release-integrity small{font-size:8px;color:#7894a8}
+.release-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:11px}
+.release-link{margin:0}
+.release-refresh{border:1px solid #29475d;border-radius:7px;background:#102337;color:#a9c4d2;padding:7px 9px;font-size:8px;cursor:pointer}
+.release-refresh:hover{border-color:#42839a;color:#e5f8ff}
