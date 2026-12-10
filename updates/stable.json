@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "tag": "v1.2.3",
-  "version": "1.2.3",
-  "releaseUrl": "https://github.com/funtha/BinderGTAV/releases/tag/v1.2.3",
-  "publishedAt": "2026-12-10T21:59:38Z",
-  "name": "Binder 1.2.3",
-  "body": "Test version",
+  "tag": "v1.2.4",
+  "version": "1.2.4",
+  "releaseUrl": "https://github.com/funtha/BinderGTAV/releases/tag/v1.2.4",
+  "publishedAt": "2026-12-10T22:45:27Z",
+  "name": "Binder 1.2.4",
+  "body": "Fast Fix",
   "assets": {
     "setup": {
       "file": "Binder-Windows-x64-Setup.exe",
-      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.3/Binder-Windows-x64-Setup.exe",
-      "size": 3528013,
-      "sha256": "063aa6e331f0b3e2cf225379bcbb572c40c6fe394e8fbb14ebfcdd99a670949c"
+      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.4/Binder-Windows-x64-Setup.exe",
+      "size": 3528575,
+      "sha256": "11fb2b25ceaa6c8b319868b861c2b9828995bd5dcf2f99c81349b4b68c1a52e7"
     },
     "inAppUpdate": {
       "file": "Binder-Windows-x64-Update.exe",
-      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.3/Binder-Windows-x64-Update.exe",
-      "size": 13486080,
-      "sha256": "3ae5e3a17b69cd5e3a4423696d427a3baa4e1e93a1ff0d1108522740bcc8010b"
+      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.4/Binder-Windows-x64-Update.exe",
+      "size": 13495296,
+      "sha256": "61917839ab2453c1ad4c504ab79616eac327c0c0c5bcb4b543cb20cd0a88556a"
     },
     "releaseManifest": {
       "file": "RELEASE-MANIFEST.json",
-      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.3/RELEASE-MANIFEST.json",
+      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.4/RELEASE-MANIFEST.json",
       "size": 361,
-      "sha256": "d61b91b08d84b86a96801e7bcb2c0f66f30523353a85abc195d2dfebadb62487"
+      "sha256": "252401cbb1a0d13122440dc26e945f4be284154790cda1ce2afe64b00399aadc"
     }
   }
 }
