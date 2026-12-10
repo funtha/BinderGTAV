@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111c">
+  <meta name="description" content="Binder — a Windows profile and hotkey manager for GTA V Legacy, GTA V Enhanced and RAGE MP.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Binder — official website">
+  <meta property="og:description" content="Your GTA V profiles and hotkeys, organised in one place.">
+  <meta property="og:image" content="./assets/binder-logo.png">
+  <title>Binder — Official website</title>
+  <link rel="icon" type="image/png" href="./assets/binder-logo.png">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./site-config.js"></script>
+  <script defer src="./assets/site.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Binder home">
+      <img src="./assets/binder-logo.png" alt="Binder logo">
+      <span class="brand-word">BINDER</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#compatibility" data-i18n="navCompatibility">Compatibility</a>
+      <a href="#download" data-i18n="navDownload">Download</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="language-button" id="languageOpen" type="button" aria-label="Change language">
+        <span class="globe">◎</span><span id="currentLanguage">EN</span><span class="chevron">⌄</span>
+      </button>
+      <a class="header-download" href="#download" data-i18n="getBinder">Get Binder</a>
+      <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero page-width">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">GTA V · RAGE MP · WINDOWS</span></div>
+        <h1 data-i18n="heroTitle">Your game commands.<br><span>One Binder.</span></h1>
+        <p class="hero-lead" data-i18n="heroLead">Keep your GTA V profiles, projects and hotkeys organised. Switch between Legacy and Enhanced, and send your saved text only when the matching game window is active.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#download"><span data-i18n="downloadNow">Download Binder</span><span class="button-arrow">↗</span></a>
+          <a class="button button-secondary" href="#features" data-i18n="exploreFeatures">Explore features</a>
+        </div>
+        <div class="hero-proof">
+          <span><i class="status-light"></i><span data-i18n="stableRelease">Stable release</span></span>
+          <span class="proof-divider"></span>
+          <span data-i18n="windowsOnly">Windows 10/11 · x64</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Binder application preview">
+        <div class="visual-glow"></div>
+        <div class="visual-window">
+          <div class="visual-topbar">
+            <div class="visual-brand"><img src="./assets/binder-logo.png" alt=""><b>BINDER</b></div>
+            <div class="visual-window-controls"><i></i><i></i><i></i></div>
+          </div>
+          <div class="visual-body">
+            <aside class="visual-sidebar">
+              <div class="visual-nav active"><span>⌂</span><b data-i18n="previewHome">Home</b></div>
+              <div class="visual-nav"><span>▦</span><b data-i18n="previewProjects">Projects</b></div>
+              <div class="visual-nav"><span>⌨</span><b data-i18n="previewBinds">Binds</b></div>
+              <div class="visual-nav"><span>⚙</span><b data-i18n="previewSettings">Settings</b></div>
+              <div class="visual-sidebar-project"><span>🎮</span><div><b>Ukraine GTA 5</b><small>GTA V Enhanced</small></div></div>
+            </aside>
+            <div class="visual-content">
+              <div class="visual-status"><i></i><span data-i18n="previewReady">Profiles ready to configure</span></div>
+              <div class="visual-greeting"><small data-i18n="previewDashboard">DASHBOARD</small><h3 data-i18n="previewWelcome">Welcome to Binder</h3><p data-i18n="previewDescription">Your workspace is ready.</p></div>
+              <div class="visual-stat-grid">
+                <div class="visual-stat"><span>◈</span><small data-i18n="previewProfile">ACTIVE PROFILE</small><b>Ukraine GTA 5</b></div>
+                <div class="visual-stat"><span>⌨</span><small data-i18n="previewShortcuts">GLOBAL SHORTCUTS</small><b data-i18n="previewConfigured">Configured</b></div>
+              </div>
+              <div class="visual-detection"><div><i></i><b data-i18n="previewDetection">Game detection</b></div><small data-i18n="previewDetectionText">GTA V Legacy / Enhanced · RAGE MP</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-chip chip-top"><span class="chip-icon">⌘</span><div><small data-i18n="chipHotkeys">HOTKEYS</small><b data-i18n="chipInstant">Ready when you are</b></div></div>
+        <div class="floating-chip chip-bottom"><span class="chip-dot"></span><div><small data-i18n="chipStatus">STATUS</small><b data-i18n="chipProtected">Game-window check</b></div></div>
+      </div>
+    </section>
+
+    <section class="ticker-wrap" aria-label="Binder capabilities">
+      <div class="ticker page-width">
+        <span>GTA V LEGACY</span><b>✦</b><span>GTA V ENHANCED</span><b>✦</b><span>RAGE MP</span><b>✦</b><span>GLOBAL HOTKEYS</span><b>✦</b><span>PROFILE MANAGEMENT</span>
+      </div>
+    </section>
+
+    <section class="section page-width" id="features">
+      <div class="section-heading">
+        <div><div class="eyebrow" data-i18n="featuresEyebrow">MADE FOR YOUR WORKFLOW</div><h2 data-i18n="featuresTitle">Everything in its place.</h2></div>
+        <p data-i18n="featuresLead">A focused desktop companion for managing the commands and profiles you use in GTA V and RAGE MP.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-card-large">
+          <div class="feature-icon">▦</div><div class="feature-index">01 / PROFILES</div>
+          <h3 data-i18n="featureProfilesTitle">Profiles by project</h3>
+          <p data-i18n="featureProfilesText">Keep separate profiles for countries, servers and GTA V editions. Switch projects without mixing their binds.</p>
+          <div class="profile-preview"><div class="profile-preview-row"><span class="project-badge">UA</span><div><b>Ukraine GTA 5</b><small>GTA V Enhanced</small></div><span class="checkmark">✓</span></div><div class="profile-preview-row muted-row"><span class="project-badge">UA</span><div><b>Quant</b><small>GTA V Legacy</small></div><span class="row-arrow">›</span></div></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">⌨</div><div class="feature-index">02 / SHORTCUTS</div>
+          <h3 data-i18n="featureHotkeysTitle">Global hotkeys</h3>
+          <p data-i18n="featureHotkeysText">Assign key combinations to saved text. Binder checks shortcut conflicts and monitors registration health.</p>
+          <div class="keycap-row"><kbd>ALT</kbd><span>+</span><kbd>1</kbd><i class="key-ready"></i></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">◉</div><div class="feature-index">03 / DETECTION</div>
+          <h3 data-i18n="featureDetectionTitle">Game detection</h3>
+          <p data-i18n="featureDetectionText">Detects GTA V Legacy and Enhanced processes, with separate RAGE MP diagnostics and project matching.</p>
+          <div class="detection-preview"><span><i></i> GTA5.exe</span><span><i></i> GTA5_Enhanced.exe</span><span class="detection-tag">RAGE MP</span></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">↗</div><div class="feature-index">04 / DELIVERY</div>
+          <h3 data-i18n="featureDeliveryTitle">Controlled text delivery</h3>
+          <p data-i18n="featureDeliveryText">Choose fast clipboard paste or simulated typing. Sending is restricted to the matching GTA edition in the foreground.</p>
+          <div class="delivery-preview"><span data-i18n="deliveryPaste">Fast paste</span><span class="delivery-divider"></span><span data-i18n="deliveryTyping">Unicode typing</span></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">⤓</div><div class="feature-index">05 / BACKUPS</div>
+          <h3 data-i18n="featureBackupTitle">Import & backup</h3>
+          <p data-i18n="featureBackupText">Export and import .binder profiles, with backup and restore support for your saved configuration.</p>
+          <div class="file-preview"><span>▤</span><b>my-profile.binder</b><small>PROFILE</small></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">⌑</div><div class="feature-index">06 / DESKTOP</div>
+          <h3 data-i18n="featureTrayTitle">Quiet in the tray</h3>
+          <p data-i18n="featureTrayText">Keep Binder out of the way. Minimise it to the Windows system tray and bring it back when needed.</p>
+          <div class="tray-preview"><span>◉</span><span>⌁</span><span>◈</span><span class="tray-highlight">B</span><small data-i18n="trayPreviewText">System tray</small></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="compat-section" id="compatibility">
+      <div class="page-width compat-layout">
+        <div class="compat-copy"><div class="eyebrow" data-i18n="compatEyebrow">BUILT FOR WINDOWS</div><h2 data-i18n="compatTitle">Ready for your GTA V setup.</h2><p data-i18n="compatLead">Binder is a Windows desktop app designed around GTA V Legacy, GTA V Enhanced and RAGE MP workflows.</p><div class="compat-note"><span>i</span><p data-i18n="compatNote">Binder manages profiles and input shortcuts. It does not install, patch or downgrade GTA V. Server support for each game edition should be confirmed with the server operator.</p></div></div>
+        <div class="compat-card">
+          <div class="compat-card-head"><span data-i18n="compatMatrix">COMPATIBILITY</span><span class="compat-online"><i></i><span data-i18n="compatStable">Supported targets</span></span></div>
+          <div class="compat-row"><div class="compat-logo">W</div><div><b>Windows 10 / 11</b><small data-i18n="compatWindows">64-bit desktop</small></div><span class="compat-check">✓</span></div>
+          <div class="compat-row"><div class="compat-logo gta-logo">V</div><div><b>GTA V Legacy</b><small>GTA5.exe</small></div><span class="compat-check">✓</span></div>
+          <div class="compat-row"><div class="compat-logo gta-logo">V+</div><div><b>GTA V Enhanced</b><small>GTA5_Enhanced.exe</small></div><span class="compat-check">✓</span></div>
+          <div class="compat-row"><div class="compat-logo rage-logo">R</div><div><b>RAGE MP</b><small data-i18n="compatRage">Client and session diagnostics</small></div><span class="compat-check">✓</span></div>
+          <div class="compat-footnote" data-i18n="compatFootnote">Game edition and server support may differ. Choose the matching profile in Binder.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section page-width" id="download">
+      <div class="download-panel">
+        <div class="download-copy"><div class="eyebrow" data-i18n="downloadEyebrow">GET THE OFFICIAL BUILD</div><h2 data-i18n="downloadTitle">Bring your setup together.</h2><p data-i18n="downloadLead">Download Binder from the official GitHub release. The latest published version will appear here automatically.</p><div class="download-meta"><span class="release-pill"><i></i><span data-i18n="officialBadge">OFFICIAL</span></span><span data-i18n="windowsX64">Windows · x64</span><span class="meta-separator">·</span><span id="releaseVersion">—</span></div></div>
+        <div class="release-card">
+          <div class="release-card-top"><div class="release-logo"><img src="./assets/binder-logo.png" alt="Binder"></div><div><b>Binder</b><small id="releaseStatus" data-i18n="releaseLoading">Connecting to GitHub Releases…</small></div><span class="release-signal" id="releaseSignal"></span></div>
+          <div class="release-version-row"><span data-i18n="latestVersion">LATEST VERSION</span><b id="releaseName">—</b></div>
+          <div class="release-date" id="releaseDate" data-i18n="releaseWaiting">Release information will appear when GitHub is connected.</div>
+          <p class="release-notes" id="releaseNotes" hidden></p>
+          <a class="button button-primary release-download disabled" id="downloadButton" href="#" aria-disabled="true"><span data-i18n="downloadInstaller">Download Windows installer</span><span class="button-arrow">↓</span></a>
+          <a class="release-link" id="releasePageLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="viewRelease">View all releases on GitHub ↗</a>
+          <div class="release-error" id="releaseError" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="download-disclaimer" data-i18n="downloadDisclaimer">Only download Binder from the official release page. Back up your profiles before installing a new version.</p>
+    </section>
+
+    <section class="section faq-section page-width" id="faq">
+      <div class="section-heading"><div><div class="eyebrow" data-i18n="faqEyebrow">GOOD TO KNOW</div><h2 data-i18n="faqTitle">Questions, answered.</h2></div><p data-i18n="faqLead">A few things to know before installing Binder.</p></div>
+      <div class="faq-list">
+        <details class="faq-item"><summary data-i18n="faqQ1">What is Binder?</summary><p data-i18n="faqA1">Binder is a Windows desktop profile and hotkey manager for GTA V Legacy, GTA V Enhanced and RAGE MP. It helps organise saved text commands by project and game edition.</p></details>
+        <details class="faq-item"><summary data-i18n="faqQ2">Does Binder modify GTA V files?</summary><p data-i18n="faqA2">No. Binder does not install, patch or downgrade GTA V. It manages local profiles and sends configured text only when the matching GTA V edition is the active foreground window.</p></details>
+        <details class="faq-item"><summary data-i18n="faqQ3">Can I use the same profile for Legacy and Enhanced?</summary><p data-i18n="faqA3">Binder keeps separate profile targets for GTA V Legacy and Enhanced. Select the matching edition and project so that binds are not mixed between profiles.</p></details>
+        <details class="faq-item"><summary data-i18n="faqQ4">Will my profiles be deleted when Binder updates?</summary><p data-i18n="faqA4">The current release keeps the existing application identifier and profile storage location. Still, export a .binder backup before installing any update.</p></details>
+        <details class="faq-item"><summary data-i18n="faqQ5">How will automatic updates work?</summary><p data-i18n="faqA5">The website reads the newest public GitHub Release automatically. In-app updates are a separate feature and will be enabled after the Tauri updater is configured with a signing key and tested release artifacts.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page-width footer-inner"><a class="brand footer-brand" href="#home"><img src="./assets/binder-logo.png" alt="Binder"><span class="brand-word">BINDER</span></a><p data-i18n="footerLine">Made for your GTA V workflow. Use responsibly and follow your server's rules.</p><div class="footer-links"><a id="footerGithub" href="#download" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#faq" data-i18n="footerFaq">FAQ</a></div></div>
+    <div class="page-width footer-bottom"><span>© <span id="year"></span> Binder</span><span data-i18n="footerVersion">Windows x64</span></div>
+  </footer>
+
+  <div class="language-overlay" id="languageOverlay" hidden>
+    <div class="language-dialog" role="dialog" aria-modal="true" aria-labelledby="languageTitle">
+      <div class="language-brand"><img src="./assets/binder-logo.png" alt="Binder logo"><span>BINDER</span></div>
+      <div class="language-kicker">WELCOME / ВІТАЄМО</div>
+      <h2 id="languageTitle">Choose your language<br><span>Оберіть мову</span></h2>
+      <p class="language-description">Select the website language. You can change it at any time.</p>
+      <p class="language-privacy" data-i18n="languagePrivacy">The suggested language is based on your country from your public IP address. Exact location is not requested.</p>
+      <div class="language-options">
+        <button class="language-option" type="button" data-language="uk"><span class="language-flag">UA</span><span><b>Українська</b><small id="ukHint">Мова сайту</small></span><span class="language-arrow">↗</span></button>
+        <button class="language-option" type="button" data-language="en"><span class="language-flag flag-en">EN</span><span><b>English</b><small id="enHint">Website language</small></span><span class="language-arrow">↗</span></button>
+      </div>
+      <div class="language-footer"><span class="language-lock">◇</span><span>YOUR CHOICE IS SAVED ON THIS DEVICE</span></div>
+    </div>
+  </div>
+</body>
+</html>
