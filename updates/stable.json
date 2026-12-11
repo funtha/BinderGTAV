@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "tag": "v1.2.4",
-  "version": "1.2.4",
-  "releaseUrl": "https://github.com/funtha/BinderGTAV/releases/tag/v1.2.4",
-  "publishedAt": "2026-12-10T22:45:27Z",
-  "name": "Binder 1.2.4",
-  "body": "Fast Fix",
+  "tag": "v1.2.5",
+  "version": "1.2.5",
+  "releaseUrl": "https://github.com/funtha/BinderGTAV/releases/tag/v1.2.5",
+  "publishedAt": "2026-12-11T10:53:52Z",
+  "name": "Binder 1.2.5",
+  "body": "Binder 1.2.5 — Improvements & Fixes\r\n\r\n- Улучшено сохранение и загрузка биндов.\r\n- Добавлена папка `Документы/Binder/Your Binds` для экспортированных биндов.\r\n- Добавлена отдельная папка `Документы/Binder/Backups` для резервных копий.\r\n- Добавлено отображение пути к папкам и быстрый переход к ним из приложения.\r\n- Защита от перезаписи файлов с одинаковыми именами.\r\n- Сохранена совместимость со старыми профилями и файлами `.binder`.\r\n- Оптимизировано обнаружение GTA V и RAGE MP.\r\n- Уменьшено количество лишних фоновых операций.\r\n- Оптимизировано использование оперативной памяти при работе с профилями.\r\n- Пропущено повторное сохранение неизменённых данных.\r\n- Сохранены игровой функционал, горячие клавиши и система обновлений.\r\n\r\nЦель обновления: повысить стабильность, скорость работы и удобство использования Binder.",
   "assets": {
     "setup": {
       "file": "Binder-Windows-x64-Setup.exe",
-      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.4/Binder-Windows-x64-Setup.exe",
-      "size": 3528575,
-      "sha256": "11fb2b25ceaa6c8b319868b861c2b9828995bd5dcf2f99c81349b4b68c1a52e7"
+      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.5/Binder-Windows-x64-Setup.exe",
+      "size": 3538281,
+      "sha256": "4656795e3aca16cdd592d1043bdf5f08c14031c829a840adf65642fea99340fa"
     },
     "inAppUpdate": {
       "file": "Binder-Windows-x64-Update.exe",
-      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.4/Binder-Windows-x64-Update.exe",
-      "size": 13495296,
-      "sha256": "61917839ab2453c1ad4c504ab79616eac327c0c0c5bcb4b543cb20cd0a88556a"
+      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.5/Binder-Windows-x64-Update.exe",
+      "size": 13492736,
+      "sha256": "0f418b802442f25eb09cffd10efd99aea71a8b0c3a984252e3f4a4c82c751ec0"
     },
     "releaseManifest": {
       "file": "RELEASE-MANIFEST.json",
-      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.4/RELEASE-MANIFEST.json",
+      "url": "https://github.com/funtha/BinderGTAV/releases/download/v1.2.5/RELEASE-MANIFEST.json",
       "size": 361,
-      "sha256": "252401cbb1a0d13122440dc26e945f4be284154790cda1ce2afe64b00399aadc"
+      "sha256": "621fcc006557952d0c64d9231dc8a14bce2509438de541457054b47e9c4cfe8e"
     }
   }
 }
